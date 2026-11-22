@@ -1,6 +1,13 @@
 # Publishing the Flow Stage on a subdomain
 
-**Live:** https://n8n.aiopsexpert.com (published 2026-10-18). Hosted on the aiopsexpert.com Hostinger plan in the folder `public_html/n8n`. The DNS record for `n8n` was created by Hostinger and points at its CDN; no existing record was changed. HTTPS is active with the redirect on.
+**Status (2026-11-22): offline on purpose.** The page was published at https://n8n.aiopsexpert.com on 2026-10-18. On 2026-11-16 the owner deleted the DNS records for the Hostinger-hosted subdomains (`n8n`, `flows`, `leaddesk`, `leasing`, `maintenance`) while fixing the main Vercel site, so the name no longer resolves. The page file is still on Hostinger in `public_html/n8n`, and the subdomain still exists there. Nothing is broken. The working public link meanwhile is the Claude artifact: https://claude.ai/artifact/4M65pAFHSY1uxEeyrry2kr
+
+**Why the main site broke (from the DNS history).** On 2026-11-12 Hostinger created several subdomains with its CDN switched on. The zone shows the main domain and `www` then pointing at Hostinger's CDN instead of Vercel. On 2026-11-16 they were pointed back at Vercel. The subdomain records themselves are probably not the cause; the CDN rewriting the main-domain records is. Before bringing the page back, check the main site right after the change and keep the Vercel records for `@` and `www` as they are now (`@` A `216.198.79.1`, `www` CNAME to the Vercel address).
+
+**Options to bring it back without touching the main site**
+1. Add only the one `n8n` ALIAS record again (`n8n.aiopsexpert.com.cdn.hstgr.net.`, TTL 300) in the DNS zone editor. Do not use the "enable CDN" button. `audit` still works this way while the main site is fine. Check the main site straight after; delete the record if anything changes.
+2. Host the page outside Hostinger (Vercel or GitHub Pages) under a name such as `flow`, so Hostinger's DNS is never involved.
+3. Leave it offline and use the artifact link and the MP4.
 
 **To update:** rebuild with `node visualizer/build.mjs`, then replace `public_html/n8n/index.html` (Hostinger file manager, or ask Claude to upload it).
 
